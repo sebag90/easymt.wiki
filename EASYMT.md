@@ -1,7 +1,9 @@
 # what it does
 
-## train
+## build vocabulary
 
-## translate
+## prepare batched dataset
 
-## batch dataset
+## train model
+
+## translate text
