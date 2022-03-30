@@ -1,2 +1,1 @@
-Welcome to the easymt wiki!
- INTRO
+Framework for neural machine translation and language modeling
