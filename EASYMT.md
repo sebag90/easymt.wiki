@@ -1,1 +1,7 @@
-how to use easymt
+# what it does
+
+## train
+
+## translate
+
+## batch dataset
