@@ -37,7 +37,7 @@ Once a model has been trained, it is possible to use it to translate a file or g
 ```
 --beam N: size of the beam (Default: 5)
 --verbose: if used the script will print to the terminal each of the N best sentences generated where N the number of beams is
---apha: alpha is an hyperparameter to penalize repetitions in generated sentences by adding a penalty to the probability of the sentence according to the formula: alpha * n_repetition where n_repetition is the number of times any particular set of token is repeated in the sentence
+--apha: alpha is an hyperparameter to penalize repetitions in generated sentences by adding a penalty to the probability of the sentence according to the formula: alpha * n_repetition where n_repetition is the number of times any particular set of token is repeated in the sentence (default: 0)
 ```
 The input file must be preprocess using the same steps used for the training data and is a simple text file where each line is:
 * machine translation: source sentence
