@@ -41,7 +41,8 @@ There are 2 mutually exclusive options:
   * truecasing
   * applying subword encoding (optional)
 
-```python easymt.py clean PATH/TO/FILE1 --language LANG```
+```python texter.py clean PATH/TO/FILE1 --language LANG```  
+
 Options:
 ```
 --bpe N: number of subword splittings
@@ -50,10 +51,42 @@ Options:
 --replace-nums: number will be replaces by the <num> token
 ```
 
-## split data set
+## Split data set
+Split a single text file in train, evaluation and test file.
 
-## normalize
+```python texter.py clean PATH/TO/FILE(S)```
 
-## replace numbers
+Options:  
+```
+--train N: number of lines in the training file
+--eval N: number of lines in the evaluation file
+--test N: number of lines in the test file
+```  
 
-## evaluate
+## Normalize
+
+This step reverses the preprocessing steps to create a readable output and assumes that the preprocessing models (truecaser, sentencepiece, subword) are located in the same directory as the file to be processed.  
+```python texter.py normalize PATH/TO/FILE```
+
+Options:  
+```
+--subword N: number of subword splitting that were applied during training (if subword splitting was used)
+--upper: uppercase the first character in each sentence (line)
+--SP N: number of vocabulary used for the sentencepiece model
+```
+
+## Replace numbers
+This step will try to replace the <num> tokens from the translated file using a reference file. Each line will be analyzed in both the translation and the reference and if the ammount of numbers in the reference corresponds to the amount of <num> tokens in the translation, the <num> tokens will be replaces the the scanned numbers.
+
+```python texter.py PATH/TO/REFERENCE PATH/TO/TRANSLATION```
+
+## Evaluate
+Evaluate the quality of a translation using the [sacrebleu](https://github.com/mjpost/sacrebleu)  
+```python texter.py PATH/TO/REFERENCE PATH/TO/TRANSLATION```  
+
+Options:  
+```
+-lc: compute BLEU score on lowercased texts
+```
+
+
