@@ -33,14 +33,13 @@ If a sentence already has less than N tokens, nothing will happen.
 ## Preprocess
 This step will prepare text files to be used as input for easymt.
 There are 2 options:
-* ![Sentencepiece](https://github.com/google/sentencepiece): this option will use Google's sentencepiece library to preprocess the text files.
-
-
-Preprocess a data set by:
-* normalizing punctuation
-* tokenizing the text
-* truecasing
-* applying subword encoding
+* [Sentencepiece](https://github.com/google/sentencepiece): this option will use Google's sentencepiece library to preprocess the text files.
+* [Sacremoses](https://github.com/alvations/sacremoses) and (optional)[subword splitting](https://github.com/rsennrich/subword-nmt)
+  Preprocess a data set by:
+  * normalizing punctuation
+  * tokenizing the text
+  * truecasing
+  * applying subword encoding
 
 ```python easymt.py clean PATH/TO/FILE1 --language LANG --bpe N```
 
