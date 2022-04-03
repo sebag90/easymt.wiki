@@ -13,8 +13,9 @@ This step will remove xml tags from the corpus and apply some cleaning steps:
 
 This sped was inspired by the [cleaning script from the moses project](https://github.com/moses-smt/mosesdecoder/blob/master/scripts/training/clean-corpus-n.perl). 
 
-```python texter.py clean PATH/TO/FILE1 PATH/TO/FILE2 --ratio N, --max-len N --min-len N```
+```python texter.py clean PATH/TO/FILE1 PATH/TO/FILE2```
 
+Options:  
 ```
 --ratio N: maximum length difference between target and source sentence (Default:9)
 --max-len N: maximum length for any sentence (source or target - Default: 70)
@@ -25,8 +26,10 @@ This sped was inspired by the [cleaning script from the moses project](https://g
 This function is useful for language modeling. It takes a text file as input and chunks each line into sentences with N tokens.
 If a sentence already has less than N tokens, nothing will happen.
 
-```python texter.py chunk PATH/TO/FILE1 PATH/TO/FILE2 --max-len N```
+```python texter.py chunk PATH/TO/FILE1 PATH/TO/FILE2```
 
+
+Options:  
 ```
 --max-len: maximum length of each sentence (Default: 256)
 ```
