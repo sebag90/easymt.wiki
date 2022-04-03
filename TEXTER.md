@@ -1,4 +1,5 @@
-# what is texter
+# Texter
+```texter.py``` is a collection of functions to preprocess text files to train machine translation or language models.
 
 ## Split
 Preprocess a TSV separated file containing aligned sentences in 2 languages. The Script will produce one file for each language. The files will be automatically saved in the same directory and will have the same name as the original file, but will be end in  ```.l1``` and ```.l2```.
