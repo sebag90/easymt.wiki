@@ -22,7 +22,7 @@ conda activate easymt
 
 ## neural machine translation
 With easymt it's possible to train models based on a recurrent neural network with or without attention and transformer models
-![alt text](imgs/mt.png)
+![](https://github.com/sebag90/easymt/blob/main/imgs/mt.png)
 
 ## neural language modeling
 Right now it's only possible to train generative transformer models
