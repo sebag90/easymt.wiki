@@ -32,16 +32,23 @@ If a sentence already has less than N tokens, nothing will happen.
 
 ## Preprocess
 This step will prepare text files to be used as input for easymt.
-There are 2 options:
+There are 2 mutually exclusive options:
 * [Sentencepiece](https://github.com/google/sentencepiece): this option will use Google's sentencepiece library to preprocess the text files.
-* [Sacremoses](https://github.com/alvations/sacremoses) and (optional)[subword splitting](https://github.com/rsennrich/subword-nmt)
-  Preprocess a data set by:
+* [Sacremoses](https://github.com/alvations/sacremoses) and [subword splitting](https://github.com/rsennrich/subword-nmt)
+  Preprocess a data set by:  
   * normalizing punctuation
   * tokenizing the text
   * truecasing
-  * applying subword encoding
+  * applying subword encoding (optional)
 
-```python easymt.py clean PATH/TO/FILE1 --language LANG --bpe N```
+```python easymt.py clean PATH/TO/FILE1 --language LANG```
+Options:
+```
+--bpe N: number of subword splittings
+--max-lines N: maximum number of lines used to train the preprocessing models (sentencepiece, truecaser, subword splitter)
+--SP N: vocabulary size for the sentencepiece model (this option will process the text file using google's sentencepiece)
+--replace-nums: number will be replaces by the <num> token
+```
 
 ## split data set
 
