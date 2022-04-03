@@ -1,4 +1,4 @@
-# what it does
+# EASYMT
 ```easymt.py``` is the script needed to train a model and has following functions:
 
 ## build vocabulary
