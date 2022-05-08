@@ -6,8 +6,8 @@
 [DATA]
 
 this section contains the paths to the text files used during training:
-- train data set
-- evaluation data set
+- train data set (one sentence per line)
+- evaluation data set (one sentence per line)
 - vocabulary files: each file contains a list of words (one word per line)
 
 src_train = path/to/train.src
