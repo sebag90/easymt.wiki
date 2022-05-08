@@ -1,6 +1,71 @@
 # EASYMT
 ```easymt.py``` is the script needed to train a model and has following functions:
 
+## configuration file
+```
+[DATA]
+
+this section contains the paths to the text files used during training:
+- train data set
+- evaluation data set
+- vocabulary files: each file contains a list of words (one word per line)
+
+src_train = path/to/train.src
+tgt_train = path/to/train.tgt (same as src_train for language generation) 
+src_eval = path/to/eval.src
+tgt_eval = path/to/eval.tgt (same as src_eval for language generation)
+src_vocab = path/to/vocab.src
+tgt_vocab = path/to/vocab.tgt (same as src_vocab for language generation)
+
+[MODEL]
+task = the task to train the model: {translation, language generation}
+type = architecture: {rnn, transformer}
+source = abbreviation of the source language
+target = abbreviation of the target language
+encoder_layers = number of layers in the encoder
+decoder_layers = number of layers in the decoder
+max_length = maximum sentence length (int)
+uniform_init = value (float) for uniform initialization of weights (only for RNN models, transformers are initialized using xavier initialization)
+shared_embedding = If True the model will use the same embedding layer for the encoder and decoder {True, False}
+
+[RNN]
+hidden_size = size of the RNN layer
+word_vec_size = size of the embedding layer
+attention = type of attention {dot, general, None}
+bidirectional = bidirectionality of the encoder {True, False}
+rnn_dropout = dropout value (float) for the RNN
+attn_dropout = dropout value (float) for the attention layer
+input_feed = if True the vector of the generated word at timestamp t will be concatenated to the input word vector at timestamp t_1 {True, False}
+
+[TRANSFORMER]
+d_model = dimension of the model and word embedding vectors
+heads = number of heads to be used in the multiheaded attention module
+dim_feedforward = size of the feed forward neural network 
+attn_dropout = dropout value (float) for the scaled dot product in the multi head attention
+residual_dropout = dropout value (float) applied after the last linear layer in the multi head attention
+
+[TRAINING]
+print_every = how often the script should print an update to the console
+steps = total number of training steps
+batch_size = size of the batches used during training (0 < batch_size <= step_size). If this number is smaller than the step_size, the model will be trained using gradient accumulation to simulate larger batch sizes that so not fit into memory
+step_size = number of instances used to perform a training step
+optimizer = type optimizer{noam, adam, SGD}
+learning_rate = learning rate value (float)
+lr_reducing_factor = the reducing factor for the scheduler of the optimizer (reduce on plateau)
+patience = patience of the scheduler before reducing learning rate
+noam_factor = noam factor (float) for the noam optimizer
+warm_up = warm up steps for the noam optimizer
+save_every = after how many steps (int) a checkpoint should be saved during training
+teacher = if True, RNN will be trained with a teacher_ratio probability of using teacher feeding (the generation of the word at timestep t_1 will be based on the actual label of timestep t instead of the generated word) at each step
+teacher_ratio = probability of using teacher feeding during training of RNNs
+valid_steps = how often (in steps - int) the model should run on the evaluation dataset
+label_smoothing = smoothing value (float) used in the MaskedLoss function
+gradient_clipping = gradient clipping value (float) used during training
+```
+
+
+
+
 ## build vocabulary
 This script will process 2 files and create 2 vocabulary files for the model.
 It is possible to restrict the number of lines and/or the minimum frequency for a token to be included in the vocabulary. The ending of the file (es. ```.en``` will be used as language of the file)
