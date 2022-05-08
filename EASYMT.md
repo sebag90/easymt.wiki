@@ -50,8 +50,8 @@ residual_dropout = dropout value (float) applied after the last linear layer in 
 print_every = how often the script should print an update to the console
 steps = total number of training steps
 batch_size = size of the batches used during training (0 < batch_size <= step_size). 
-             If this number is smaller than the step_size, the model will be trained using gradient accumulation
-             to simulate larger batch sizes that so not fit into memory
+             If this number is smaller than the step_size, the model will be trained using
+             gradient accumulation to simulate larger batch sizes that so not fit into memory
 step_size = number of instances used to perform a training step
 optimizer = type optimizer{noam, adam, SGD}
 learning_rate = learning rate value (float)
