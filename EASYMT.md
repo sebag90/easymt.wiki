@@ -25,8 +25,9 @@ target = abbreviation of the target language
 encoder_layers = number of layers in the encoder
 decoder_layers = number of layers in the decoder
 max_length = maximum sentence length (int)
-uniform_init = value (float) for uniform initialization of weights (only for RNN models, transformers are initialized using xavier initialization)
-shared_embedding = If True the model will use the same embedding layer for the encoder and decoder {True, False}
+uniform_init = value (float) for uniform initialization of weights
+               (only for RNN models, transformers are initialized using xavier initialization)
+shared_embedding = use the same embedding layer for the encoder and decoder {True, False}
 
 [RNN]
 hidden_size = size of the RNN layer
@@ -35,7 +36,8 @@ attention = type of attention {dot, general, None}
 bidirectional = bidirectionality of the encoder {True, False}
 rnn_dropout = dropout value (float) for the RNN
 attn_dropout = dropout value (float) for the attention layer
-input_feed = if True the vector of the generated word at timestamp t will be concatenated to the input word vector at timestamp t_1 {True, False}
+input_feed = if True the vector of the generated word at timestamp t will be concatenated to
+             the input word vector at timestamp t_1 {True, False}
 
 [TRANSFORMER]
 d_model = dimension of the model and word embedding vectors
@@ -47,7 +49,9 @@ residual_dropout = dropout value (float) applied after the last linear layer in 
 [TRAINING]
 print_every = how often the script should print an update to the console
 steps = total number of training steps
-batch_size = size of the batches used during training (0 < batch_size <= step_size). If this number is smaller than the step_size, the model will be trained using gradient accumulation to simulate larger batch sizes that so not fit into memory
+batch_size = size of the batches used during training (0 < batch_size <= step_size). 
+             If this number is smaller than the step_size, the model will be trained using gradient accumulation
+             to simulate larger batch sizes that so not fit into memory
 step_size = number of instances used to perform a training step
 optimizer = type optimizer{noam, adam, SGD}
 learning_rate = learning rate value (float)
@@ -56,7 +60,9 @@ patience = patience of the scheduler before reducing learning rate
 noam_factor = noam factor (float) for the noam optimizer
 warm_up = warm up steps for the noam optimizer
 save_every = after how many steps (int) a checkpoint should be saved during training
-teacher = if True, RNN will be trained with a teacher_ratio probability of using teacher feeding (the generation of the word at timestep t_1 will be based on the actual label of timestep t instead of the generated word) at each step
+teacher = RNN will be trained with a teacher_ratio probability of using teacher feeding 
+          (the generation of the word at timestep t_1 will be based on the actual label
+          of timestep t instead of the generated word) at each step
 teacher_ratio = probability of using teacher feeding during training of RNNs
 valid_steps = how often (in steps - int) the model should run on the evaluation dataset
 label_smoothing = smoothing value (float) used in the MaskedLoss function
