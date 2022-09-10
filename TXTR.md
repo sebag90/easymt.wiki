@@ -1,10 +1,15 @@
 # TXTR
 ```texter.py``` is a collection of functions to preprocess text files to train machine translation or language models.
 
-## Split
-Preprocess a TSV separated file containing aligned sentences in 2 languages. The Script will produce one file for each language. The files will be automatically saved in the same directory and will have the same name as the original file, but will be end in  ```.l1``` and ```.l2```.
+## tsvsplit
+Preprocess a TSV separated file containing aligned sentences in 2 languages. The Script will produce one file for each language. The files will be both saved with the name provided with the output option with the endings ```.l1``` and ```.l2```.
 
-```python texter.py split PATH/TO/FILE```
+```python txtr.py split --output PATH/TO/OUTPUTFILE < PATH/TO/TSV-FILE```
+
+## tsvjoin
+Join more text files into a single tsv-separated one
+```python txtr.py split PATH/TO/FILE_1 PATH/TO/FILE_2 > PATH/TO/TSV-FILE```
+
 
 ## Clean
 This step will remove xml tags from the corpus and apply some cleaning steps:
@@ -13,7 +18,9 @@ This step will remove xml tags from the corpus and apply some cleaning steps:
 
 This sped was inspired by the [cleaning script from the moses project](https://github.com/moses-smt/mosesdecoder/blob/master/scripts/training/clean-corpus-n.perl). 
 
-```python texter.py clean PATH/TO/FILE1 PATH/TO/FILE2```
+This script will take as input either a normal text file or a tab separated file containing both source and translation text.
+
+```python txtr.py clean < PATH/TO/TSV-FILE > PATH/TO/TSV-CLEANED_FILE```
 
 Options:  
 ```
@@ -26,7 +33,7 @@ Options:
 This function is useful for language modeling. It takes a text file as input and chunks each line into sentences with N tokens.
 If a sentence already has less than N tokens, nothing will happen.
 
-```python texter.py chunk PATH/TO/FILE1 PATH/TO/FILE2```
+```python txtr.py chunk < PATH/TO/INPUTFILE > PATH/TO/OUTPUTFILE```
 
 
 Options:  
@@ -34,7 +41,7 @@ Options:
 --max-len: maximum length of each sentence (Default: 256)
 ```
 
-## Preprocess
+## Tokenize
 This step will prepare text files to be used as input for easymt.
 There are 2 mutually exclusive options:
 * [Sentencepiece](https://github.com/google/sentencepiece): this option will use Google's sentencepiece library to preprocess the text files.
@@ -45,7 +52,7 @@ There are 2 mutually exclusive options:
   * truecasing
   * applying subword encoding (optional)
 
-```python texter.py clean PATH/TO/FILE1 --language LANG```  
+```python txtr.py tokenize --model PATH/TO/MODEL.FILE --language LANG < PATH/TO/INPUTFILE > PATH/TO/OUTPUTFILE```  
 
 Options:
 ```
@@ -58,35 +65,34 @@ Options:
 ## Split data set
 Split a single text file in train, evaluation and test file.
 
-```python texter.py clean PATH/TO/FILE(S)```
+```python txtr.py split --output PATH/TO/OUTPUTFILE < PATH/TO/INPUTFILE```
 
 Options:  
 ```
 --train N: number of lines in the training file
 --eval N: number of lines in the evaluation file
 --test N: number of lines in the test file
-```  
+```
+Three files with endings ```.train``` ```.test``` and ```.eval```will be created
 
-## Normalize
+## Decode
 
 This step reverses the preprocessing steps to create a readable output and assumes that the preprocessing models (truecaser, sentencepiece, subword) are located in the same directory as the file to be processed.  
-```python texter.py normalize PATH/TO/FILE```
+```python txtr.py decode --model PATH/TO/TOKENIZER.MODEL < PATH/TO/FILE > PATH/TO/OUTPUTFILE```
 
 Options:  
 ```
---subword N: number of subword splitting that were applied during training (if subword splitting was used)
 --upper: uppercase the first character in each sentence (line)
---SP N: number of vocabulary used for the sentencepiece model
 ```
 
 ## Replace numbers
 This step will try to replace the <num> tokens from the translated file using a reference file. Each line will be analyzed in both the translation and the reference and if the ammount of numbers in the reference corresponds to the amount of <num> tokens in the translation, the <num> tokens will be replaces the the scanned numbers.
 
-```python texter.py PATH/TO/REFERENCE PATH/TO/TRANSLATION```
+```python txtr.py PATH/TO/REFERENCE PATH/TO/TRANSLATION```
 
 ## Evaluate
 Evaluate the quality of a translation using the [sacrebleu](https://github.com/mjpost/sacrebleu)  
-```python texter.py PATH/TO/REFERENCE PATH/TO/TRANSLATION```  
+```python txtr.py PATH/TO/REFERENCE PATH/TO/TRANSLATION```  
 
 Options:  
 ```
