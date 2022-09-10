@@ -1,4 +1,4 @@
-# TEXTER
+# TXTR
 ```texter.py``` is a collection of functions to preprocess text files to train machine translation or language models.
 
 ## Split
