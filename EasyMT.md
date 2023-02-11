@@ -1,4 +1,4 @@
-# EASYMT
+# EasyMT
 ```easymt.py``` is the script needed to train a model and has following functions:
 
 ## configuration file
