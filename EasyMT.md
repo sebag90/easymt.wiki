@@ -76,7 +76,7 @@ gradient_clipping = gradient clipping value (float) used during training
 This script will process 2 files and create 2 vocabulary files for the model.
 It is possible to restrict the number of lines and/or the minimum frequency for a token to be included in the vocabulary. The ending of the file (es. ```.en``` will be used as language of the file)
 
-```python easymt.py vocab --n-sample N --min-freq N < PATH/TO/FILE ```
+```python run.py vocab --n-sample N --min-freq N < PATH/TO/FILE ```
 ```
 --min-freq: minimum frequency of a token to be included in the vocabulary (Default: 2)
 --n-sample: number of lines used to build the vocabulary (0 = full corpus, Default: 0)
@@ -86,30 +86,25 @@ This function will create tab separated file where each line has the structure: 
 The frequency is, however, not used in further steps and a text file with one word per line will be enough to train a model with easymt
 
 
-## prepare batched data set
-With this function it is possible to preprocess the data set and prepare a plain text files with sentences already preprocessed and ordered based on their length to create consistent batches. This step will lower the memory footprint of the training script since sentences are read from the file one batch at the time. While working with a batched data set it is possible to change the dimension of the batch, but the entire data set won't be shuffled once the end of the file is reached. A batched file is a tab separated file where each line is:
-* machine translation: ```source sentence \t target sentence```
-* language model: ```sentence \t sentence``` 
-
-```python easymt.py batch PATH/TO/CONFIG.INI --max N --output-max PATH/TO/MAX_OUTPUTFILE > OUTPUTFILE ```
-with the ```--max```and ```--output-max```flags you can save an extra file containing the N longest sentences in the data set to run some experiments about memory usage.
-
 ## train model
-
 To train a model it is necessary to specify the parameters in the configuration file and pass this as argument to the script.
 It is also possible to resume training on a pretrained model and to used a batched file as input for the model.
 With the ```--mixed```option you will run training in mixed precision.
 
-```python easymt.py train PATH/TO/CONFIG.INI --resume MODEL --batched PATH/TO/BATCHED-FILE --mixed```
+```python run.py train PATH/TO/CONFIG.INI --resume MODEL --mixed```
 
 
 ## translate text
 Once a model has been trained, it is possible to use it to translate a file or generate sentences using beam search
 
-```python easymt.py batch-dataset --model PATH/TO/TRAINED-MODEL --beam BEAM-SIZE --verbose --alpha > PATH/TO/OUTPUT-FILE ```
+```python run.py translate --model PATH/TO/TRAINED-MODEL --beam BEAM-SIZE --verbose --alpha > PATH/TO/OUTPUT-FILE ```
 
 ```
---beam N: size of the beam (Default: 5)
+--method: method used during decoding (available: topk, beam)
+--k N: value of K for the Top-K decoding algorithm 
+--temperature N: temperature for Top-K decoding algorithm
+--beam N: size of the beam (Default: 5) for beam search
+--steps N: number of steps during decoding
 --verbose: if used the script will print to the terminal each of the N best sentences generated
            where N the number of beams is
 --apha: alpha is an hyperparameter to penalize repetitions in generated sentences by adding a 
